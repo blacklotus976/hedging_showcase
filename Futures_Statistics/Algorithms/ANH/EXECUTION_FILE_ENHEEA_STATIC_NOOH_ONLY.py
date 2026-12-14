@@ -24,7 +24,7 @@ api = MXC_Client.mexcClient(api_key=MXC_Client.api_key, secret_key=MXC_Client.se
                             webToken=SECRETS["MEXC_WEB_TOKEN_1"])
 # '960450', 'enh_static_5', '1538.880581522825', '1465.680581522825', '1830', '0.8009183505589207', '80.76502732240436', '36240.62295081967', 'APT/USDT', '(0.5, 0.75, 1.0, 4.75, 5.25)', '[10, 20, 30, 30, 10]', '/4'
 try:
-    prices_logged, general_start_time, general_end_time = service.A_DYO_KAI_MPLE_AMA_DOULEPSEI_AYTO_TRYPISTE_MOU_TI_MYTI_MISW_TI_zWH_MOU_ENH_EEA_static_5_NOOH(
+    prices_logged, general_start_time, general_end_time = service.A_DYO_KAI_MPLE_AMA_DOULEPSEI_AYTO_T_MOU_TI_MYTI_MISW_TI_zWH_MOU_ENH_EEA_static_5_NOOH(
                                                                coin=COIN,
                                                                api=api, duration_in_hours=12,
                                                                amount_to_trade=100, leverage=100,

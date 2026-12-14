@@ -191,7 +191,7 @@ for key_columns in part_1:
                         large_df.loc[len(large_df)] = new_row
 
                         if counter % 10 == 0:
-                            large_df.to_csv(f'ada_nooh_centric_gamhse_ta.csv')
+                            large_df.to_csv(f'ada_nooh_centric_g_ta.csv')
                         counter+=1
                         pbar.update(1)
 
@@ -199,4 +199,4 @@ for key_columns in part_1:
 
 pbar.close()
 results_df = pd.DataFrame(results_list)
-results_df.to_csv('ada_kwnstantina_gamise_ta_1.csv')
+results_df.to_csv('ada_kwnstantina_g_ta_1.csv')

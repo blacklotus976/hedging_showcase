@@ -29,22 +29,22 @@
 
 | # | Piece | What it demonstrates | Where |
 |---|-------|----------------------|-------|
-| 1 | **`BigDataShuffler.py`** | Multi-pass disk shuffle with **published randomness audits** (Spearman / Kendall / displacement) | [`BigDataShuffler.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutShuffling/BigDataShuffler.py) |
-| 2 | **Master RNN** (`RKWixerTSMixerWrappers.py` + `HybridCEREG.py`) | One network, **joint CrossEntropy + regression heads**, learned loss ensemble, and a hybrid loss that **accepts any pre-existing regression loss** | [`RKWixerTSMixerWrappers.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/ImplementedModels/RKWixer/Core/RKWixerTSMixerWrappers.py) · [`HybridCEREG.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutTrainLoss/HybridCEREG.py) |
-| 3 | **Learnable-Capacity MoE** (`HybridCoreMixer.py`) | Experts that **resize themselves** during training via REINFORCE against val-loss deltas | [`HybridCoreMixer.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutCoreLogics/HybridCoreMixer.py) |
-| 4 | **Universal Layers** (`LinearWeightedSumAndAdditiveWeightedSumOfLayers.py`, `HyperCore.py`) | Auto-adapting layer ensembles; drop-in replacement for `nn.Linear` with 17 expert transforms | [`LinearWeightedSumAndAdditiveWeightedSumOfLayers.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutCoreLogics/LinearWeightedSumAndAdditiveWeightedSumOfLayers.py) · [`HyperCore.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/HyperCore.py) |
-| 5 | **Data Pipeline** (`DataPreparation.py`, `RobustScaler.py`, `SmOOOter.py`) | Windowed sampling, per-sample normalization, streaming partial-fit scalers, regression oversampler | [`DataPreparation.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/DataPreparation.py) · [`RobustScaler.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/ScalersCollection/RobustScaler.py) · [`SmOOOter.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/SmOOOter.py) |
-| 6 | **Math Layer Zoo** (`SymplecticLinear`, `StiefelLinear`, `GrassmannLinear`, `KoopmanLinear`, `LieMatrixExp`, `CliffordRotorComposition`, `MoebiusLayer`, `ComplexLayer`, `CGRU`) | Structure-preserving transforms from differential geometry and complex analysis | [`ReadyLayers/`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutCoreLogics/ReadyLayers/) + [`MoebiusLayer.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutCoreLogics/MoebiusLayer.py) · [`ComplexLayer.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutCoreLogics/ComplexLayer.py) · [`CGRU.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutCoreLogics/CGRU.py) |
-| 7 | **Generic API** (`DMO.py`) | Single object that orchestrates prep → train → save → predict | [`DMO.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/DMO.py) |
-| 8 | **Training Engine** (`NormalTrainingWithHeavyDataset.py`) | GPU-resident batch streaming under a hard memory limit | [`NormalTrainingWithHeavyDataset.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/ImplementedModels/NormalTrainingWithHeavyDataset.py) |
-| 9 | **Loss Toolkit** (`HedgeMasterLoss`,  `TradingTrainLoss`, `LCL`) | Phased losses, learnable loss weighting, multi-target trading objectives | [`HedgeMasterLoss.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutTrainLoss/HedgeMasterLoss.py) · [`TradingTrainLoss.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutTrainLoss/TradingTrainLoss.py) · [`LCL.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutTrainLoss/LCL.py) |
-| 10 | **Capacity Auditor** (`AUDIT_MODEL_CAPACITY.py`) | Overfitting-risk report citing Widrow (1987), Baum-Haussler (1989), Chinchilla (2022) | [`AUDIT_MODEL_CAPACITY.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AUDIT_MODEL_CAPACITY.py) |
+| 1 | **`BigDataShuffler.py`** | Multi-pass disk shuffle with **published randomness audits** (Spearman / Kendall / displacement) | [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutShuffling/BigDataShuffler.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutShuffling/BigDataShuffler.py) |
+| 2 | **Master RNN** (`RKWixerTSMixerWrappers.py` + `HybridCEREG.py`) | One network, **joint CrossEntropy + regression heads**, learned loss ensemble, and a hybrid loss that **accepts any pre-existing regression loss** | [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/ImplementedModels/RKWixer/Core/RKWixerTSMixerWrappers.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/ImplementedModels/RKWixer/Core/RKWixerTSMixerWrappers.py) · [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutTrainLoss/HybridCEREG.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutTrainLoss/HybridCEREG.py) |
+| 3 | **Learnable-Capacity MoE** (`HybridCoreMixer.py`) | Experts that **resize themselves** during training via REINFORCE against val-loss deltas | [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutCoreLogics/HybridCoreMixer.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutCoreLogics/HybridCoreMixer.py) |
+| 4 | **Universal Layers** (`LinearWeightedSumAndAdditiveWeightedSumOfLayers.py`, `HyperCore.py`) | Auto-adapting layer ensembles; drop-in replacement for `nn.Linear` with 17 expert transforms | [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutCoreLogics/LinearWeightedSumAndAdditiveWeightedSumOfLayers.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutCoreLogics/LinearWeightedSumAndAdditiveWeightedSumOfLayers.py) · [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/HyperCore.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/HyperCore.py) |
+| 5 | **Data Pipeline** (`DataPreparation.py`, `RobustScaler.py`, `SmOOOter.py`) | Windowed sampling, per-sample normalization, streaming partial-fit scalers, regression oversampler | [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/DataPreparation.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/DataPreparation.py) · [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/ScalersCollection/RobustScaler.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/ScalersCollection/RobustScaler.py) · [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/SmOOOter.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/SmOOOter.py) |
+| 6 | **Math Layer Zoo** (`SymplecticLinear`, `StiefelLinear`, `GrassmannLinear`, `KoopmanLinear`, `LieMatrixExp`, `CliffordRotorComposition`, `MoebiusLayer`, `ComplexLayer`, `CGRU`) | Structure-preserving transforms from differential geometry and complex analysis | [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutCoreLogics/ReadyLayers/`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutCoreLogics/ReadyLayers/) + [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutCoreLogics/MoebiusLayer.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutCoreLogics/MoebiusLayer.py) · [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutCoreLogics/ComplexLayer.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutCoreLogics/ComplexLayer.py) · [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutCoreLogics/CGRU.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutCoreLogics/CGRU.py) |
+| 7 | **Generic API** (`DMO.py`) | Single object that orchestrates prep → train → save → predict | [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/DMO.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/DMO.py) |
+| 8 | **Training Engine** (`NormalTrainingWithHeavyDataset.py`) | GPU-resident batch streaming under a hard memory limit | [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/ImplementedModels/NormalTrainingWithHeavyDataset.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/ImplementedModels/NormalTrainingWithHeavyDataset.py) |
+| 9 | **Loss Toolkit** (`HedgeMasterLoss`,  `TradingTrainLoss`, `LCL`) | Phased losses, learnable loss weighting, multi-target trading objectives | [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutTrainLoss/HedgeMasterLoss.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutTrainLoss/HedgeMasterLoss.py) · [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutTrainLoss/TradingTrainLoss.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutTrainLoss/TradingTrainLoss.py) · [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutTrainLoss/LCL.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutTrainLoss/LCL.py) |
+| 10 | **Capacity Auditor** (`AUDIT_MODEL_CAPACITY.py`) | Overfitting-risk report citing Widrow (1987), Baum-Haussler (1989), Chinchilla (2022) | [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AUDIT_MODEL_CAPACITY.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AUDIT_MODEL_CAPACITY.py) |
 
 ---
 <details open>
 <summary><h2>1. <code>BigDataShuffler.py</code> — self-auditing disk shuffle</h2></summary>
 
-> 📁 **Where:** [`BigDataShuffler.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutShuffling/BigDataShuffler.py) · [`BigDataShuffler_histogram.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutShuffling/BigDataShuffler_histogram.py)
+> 📁 **Where:** [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutShuffling/BigDataShuffler.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutShuffling/BigDataShuffler.py) · [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutShuffling/BigDataShuffler_histogram.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutShuffling/BigDataShuffler_histogram.py)
 
 ### The problem
 
@@ -221,7 +221,7 @@ py BigDataShuffler_histogram.py    # regenerates the histogram above
 <details>
 <summary><h2>2. Data Pipeline</h2></summary>
 
-> 📁 **Where:** [`DataPreparation.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/DataPreparation.py) · [`RobustScaler.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/ScalersCollection/RobustScaler.py) · [`SmOOOter.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/SmOOOter.py)
+> 📁 **Where:** [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/DataPreparation.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/DataPreparation.py) · [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/ScalersCollection/RobustScaler.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/ScalersCollection/RobustScaler.py) · [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/SmOOOter.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/SmOOOter.py)
 
 Three files, one pipeline. Turn raw feature DataFrames into shuffled, scaled, optionally-augmented training shards. Handles datasets that don't fit in RAM.
 
@@ -606,7 +606,7 @@ Streaming robust scaling is validated on both datasets. Drift is at the `~1e-2` 
 <details>
 <summary><h2>3. RKWixer</h2></summary>
 
-> 📁 **Where:** [`RKWixerTSMixerWrappers.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/ImplementedModels/RKWixer/Core/RKWixerTSMixerWrappers.py) · [`RKWixerApi.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/ImplementedModels/RKWixer/RKWixerApi.py)
+> 📁 **Where:** [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/ImplementedModels/RKWixer/Core/RKWixerTSMixerWrappers.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/ImplementedModels/RKWixer/Core/RKWixerTSMixerWrappers.py) · [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/ImplementedModels/RKWixer/RKWixerApi.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/ImplementedModels/RKWixer/RKWixerApi.py)
 
 ### *The Ship of Theseus, in code. Replace every plank — activation, norm, mixer, output, optimizer, loss, data — and ask where "overfitted TSMixer" ends and "new architecture" begins.*
 
@@ -729,7 +729,7 @@ Same shell, every internal opened.
 <details>
 <summary><h2>4. HybridCore</h2></summary>
 
-> 📁 **Where:** [`HybridCoreMixer.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutCoreLogics/HybridCoreMixer.py)
+> 📁 **Where:** [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutCoreLogics/HybridCoreMixer.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutCoreLogics/HybridCoreMixer.py)
 
 ### *Give the mixer a budget. Let it decide how to spend it — fixed, learned, or splitting the parameter count so it can never explode.*
 
@@ -924,7 +924,7 @@ The point is never to explode the total parameter size. It's to let the architec
 <details>
 <summary><h2>5. LWSAWSL</h2></summary>
 
-> 📁 **Where:** [`LinearWeightedSumAndAdditiveWeightedSumOfLayers.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutCoreLogics/LinearWeightedSumAndAdditiveWeightedSumOfLayers.py)
+> 📁 **Where:** [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutCoreLogics/LinearWeightedSumAndAdditiveWeightedSumOfLayers.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutCoreLogics/LinearWeightedSumAndAdditiveWeightedSumOfLayers.py)
 
 
 `LWSAWSL` is a learnable ensemble of heterogeneous layers. It takes a list of candidate experts, verifies each one on real shapes at construction time, adapts the ones that can be adapted, drops the ones that cannot, and combines the survivors with a learned softmax weighting.
@@ -1060,7 +1060,7 @@ In short: LWSAWSL is a **shape-and-combine layer**. HybridCore is a **structure-
 <details>
 <summary><h2>6. UniversalLinear</h2></summary>
 
-> 📁 **Where:** [`HyperCore.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/HyperCore.py)
+> 📁 **Where:** [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/HyperCore.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/HyperCore.py)
 
 ### A drop-in replacement for `nn.Linear` that mixes structured matrix parameterizations.
 
@@ -1252,7 +1252,7 @@ The same two-stage pattern applies to `LWSAWSL` and `HybridCore`. Explore in a s
 <details>
 <summary><h2>8. Generic API — <code>DMO.py</code></h2></summary>
 
-> 📁 **Where:** [`DMO.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/DMO.py) · [`NormalTrainingWithHeavyDataset.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/ImplementedModels/NormalTrainingWithHeavyDataset.py)
+> 📁 **Where:** [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/DMO.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/DMO.py) · [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/ImplementedModels/NormalTrainingWithHeavyDataset.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/ImplementedModels/NormalTrainingWithHeavyDataset.py)
 
 ### *One object that turns config + data paths into a trained, saved, reloadable model.*
 
@@ -1505,7 +1505,7 @@ end **without** DMO, for the case where you want direct control.
 <details>
 <summary><h2>9. Loss Toolkit — <code>HybridCEREG.py</code>, <code>LCL.py</code>, and friends</h2></summary>
 
-> 📁 **Where:** [`HybridCEREG.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutTrainLoss/HybridCEREG.py) · [`LCL.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutTrainLoss/LCL.py) · [`HedgeMasterLoss.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutTrainLoss/HedgeMasterLoss.py) · [`TradingTrainLoss.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutTrainLoss/TradingTrainLoss.py)
+> 📁 **Where:** [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutTrainLoss/HybridCEREG.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutTrainLoss/HybridCEREG.py) · [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutTrainLoss/LCL.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutTrainLoss/LCL.py) · [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutTrainLoss/HedgeMasterLoss.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutTrainLoss/HedgeMasterLoss.py) · [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutTrainLoss/TradingTrainLoss.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutTrainLoss/TradingTrainLoss.py)
 
 ### *A registry of losses, a learnable mixture over them, and one hybrid loss that splits a single prediction tensor into a classification head and a regression head — with the regression core pluggable.*
 
@@ -1726,7 +1726,7 @@ financial data.
 <details>
 <summary><h2>10. Data Extraction and Formatting</h2></summary>
 
-> 📁 **Where:** [`TradesDownloaderCustom.py`](Futures_Statistics/Clients/TradesDownloaderCustom.py) · [`OrderBookDownloaderCustom.py`](Futures_Statistics/Clients/OrderBookDownloaderCustom.py) · [`PremiumIndicesDownloaderCustom.py`](Futures_Statistics/Clients/PremiumIndicesDownloaderCustom.py) · [`TradesOrderBookDownloader.py`](Futures_Statistics/Clients/TradesOrderBookDownloader.py) · [`special_features.py`](Futures_Statistics/Clients/special_features.py) · [`MySQL_DB_FUNCTIONS_COLLECTION.py`](Futures_Statistics/Clients/MySQL_DB_FUNCTIONS_COLLECTION.py)
+> 📁 **Where:** [`Futures_Statistics/Clients/TradesDownloaderCustom.py`](Futures_Statistics/Clients/TradesDownloaderCustom.py) · [`Futures_Statistics/Clients/OrderBookDownloaderCustom.py`](Futures_Statistics/Clients/OrderBookDownloaderCustom.py) · [`Futures_Statistics/Clients/PremiumIndicesDownloaderCustom.py`](Futures_Statistics/Clients/PremiumIndicesDownloaderCustom.py) · [`Futures_Statistics/Clients/TradesOrderBookDownloader.py`](Futures_Statistics/Clients/TradesOrderBookDownloader.py) · [`Futures_Statistics/Clients/special_features.py`](Futures_Statistics/Clients/special_features.py) · [`Futures_Statistics/Clients/MySQL_DB_FUNCTIONS_COLLECTION.py`](Futures_Statistics/Clients/MySQL_DB_FUNCTIONS_COLLECTION.py)
 
 ### *Everything upstream of `DataPreparation`. Five downloaders, one live API scraper, and one file (`MySQL_DB_FUNCTIONS_COLLECTION.py`) that orchestrates loading, merging, and resampling.*
 
@@ -1852,7 +1852,7 @@ Paths below are shortened; the real base is `Futures_Statistics/NN/Xristoforia_c
 
 **Where:** [`Futures_Statistics/Clients/`](Futures_Statistics/Clients/)
 
-Exchange clients and downloaders behind one interface: `binance_Client.py`, `bybit_Client.py`, `MXC_Client.py` (+ a Selenium client for endpoints without a clean API), purpose-built `TradesDownloaderCustom.py` / `OrderBookDownloaderCustom.py` / `PremiumIndicesDownloaderCustom.py`, a shared `GeneralClientInterface.py` with typed `ClientReturnTypes.py`, and a `MySQL_DB_FUNCTIONS_COLLECTION.py` persistence layer.
+Exchange clients and downloaders behind one interface: `binance_Client.py`, `BYBIT_Client.py`, `MXC_Client.py` (+ a Selenium client for endpoints without a clean API), purpose-built `TradesDownloaderCustom.py` / `OrderBookDownloaderCustom.py` / `PremiumIndicesDownloaderCustom.py`, a shared `GeneralClientInterface.py` with typed `ClientReturnTypes.py`, and a `MySQL_DB_FUNCTIONS_COLLECTION.py` persistence layer.
 
 **Skill:** consuming real, inconsistent third-party APIs; pulling large trade/order-book histories; normalizing them into a database.
 
@@ -1863,7 +1863,7 @@ Exchange clients and downloaders behind one interface: `binance_Client.py`, `byb
 <details>
 <summary><b>2 · Out-of-core shuffler — shuffling datasets larger than RAM</b></summary>
 
-**Where:** [`…/MGB/Utilities/AboutShuffling/BigDataShuffler.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutShuffling/BigDataShuffler.py)
+**Where:** [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutShuffling/BigDataShuffler.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutShuffling/BigDataShuffler.py)
 
 Shuffles data that does **not fit in memory**, chunk-by-chunk on disk — and **measures how well it shuffled**: `normalized_avg_displacement`, `spearman_randomness`, `kendall_tau_randomness`, plus `sign_arrays` which stamps every sample with a global index signature so shuffle quality can be audited afterwards across `x`, `y`, and metadata together.
 
@@ -1874,7 +1874,7 @@ Shuffles data that does **not fit in memory**, chunk-by-chunk on disk — and **
 <details>
 <summary><b>3 · Data preparation pipeline</b></summary>
 
-**Where:** [`…/MGB/DataPreparation.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/DataPreparation.py) (~3.5k lines)
+**Where:** [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/DataPreparation.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/DataPreparation.py) (~3.5k lines)
 
 Raw data → model-ready tensors: feature construction, windowing, scaling (robust / min-max / Yeo-Johnson), continuous **and** categorical target encoding, and serialization to the on-disk format the training loop streams from.
 
@@ -1887,11 +1887,11 @@ Raw data → model-ready tensors: feature construction, windowing, scaling (robu
 <details>
 <summary><b>4 · GREM — a custom case-based prediction engine with its own file format ⭐</b></summary>
 
-**Where:** [`Futures_Statistics/random/G_R_E_M_editor.py`](Futures_Statistics/random/G_R_E_M_editor.py) (~1.1k lines) · [`…/MGB/GREM.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/GREM.py) · [`…/MGB/GREM_INTERFACE.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/GREM_INTERFACE.py)
+**Where:** [`Futures_Statistics/random/G_R_E_M_editor.py`](Futures_Statistics/random/G_R_E_M_editor.py) (~1.1k lines) · [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/GREM.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/GREM.py) · [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/GREM_INTERFACE.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/GREM_INTERFACE.py)
 
 A from-scratch **associative / case-based model**. It stores windows of features as *keys* mapped to outcome *parameters*, then predicts by **nearest-neighbour retrieval** (`scipy` `KDTree`, euclidean distance, Pearson correlation). It has its **own serialization format** (`.grem`) with a `GremFile` (`create` / `save` / load), and windows are normalized relative to their first row so patterns are scale-invariant.
 
-Built on top of it: **GREM "factories"** ([`NN/OurGOOD_CUSTOM_STUFF/GREM_BREAD_AND_CAKE_FACTORIES/`](Futures_Statistics/NN/OurGOOD_CUSTOM_STUFF/GREM_BREAD_AND_CAKE_FACTORIES/)) that build many GREM models in parallel (`concurrent.futures`) over feature/parameter combinations.
+Built on top of it: **GREM "factories"** ([`Futures_Statistics/NN/OurGOOD_CUSTOM_STUFF/GREM_BREAD_AND_CAKE_FACTORIES/`](Futures_Statistics/NN/OurGOOD_CUSTOM_STUFF/GREM_BREAD_AND_CAKE_FACTORIES/)) that build many GREM models in parallel (`concurrent.futures`) over feature/parameter combinations.
 
 **Skill:** designing a non-neural learning algorithm end to end — data model, retrieval, a persistent file format, and a parallel builder — not just calling a library.
 
@@ -1900,7 +1900,7 @@ Built on top of it: **GREM "factories"** ([`NN/OurGOOD_CUSTOM_STUFF/GREM_BREAD_A
 <details>
 <summary><b>5 · DMO — a declarative, model-agnostic orchestrator (one config → any model)</b></summary>
 
-**Where:** [`…/MGB/DMO.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/DMO.py) · examples: `train&store_example.py`, `load&test_example.py`
+**Where:** [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/DMO.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/DMO.py) · examples: `train&store_example.py`, `load&test_example.py`
 
 A single `model_description` dict fully specifies a run — model type, epochs, batch size, architecture size, dropout, learning rate, optimizer (nested kwargs), custom loss, classification-vs-regression mode, hybrid-mixer toggle, memory-efficiency — and DMO builds, trains, saves and reloads it. `decode_model_output` turns raw tensors back into human-readable predictions (regression **and** categorical heads). Serialization handles model + scalers + metadata together (`pickle`/`joblib`/`zip`).
 
@@ -1913,7 +1913,7 @@ A single `model_description` dict fully specifies a run — model type, epochs, 
 <details>
 <summary><b>6 · RKWixer / TSMixer "overwrites" — extending Darts & Lightning without forking</b></summary>
 
-**Where:** [`…/MGB/ImplementedModels/RKWixer/`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/ImplementedModels/RKWixer/) — `RKWixerApi.py`, `Core/RKWixerTSMixerWrappers.py`
+**Where:** [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/ImplementedModels/RKWixer/`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/ImplementedModels/RKWixer/) — `RKWixerApi.py`, `Core/RKWixerTSMixerWrappers.py`
 
 `PLForecastingModuleCustomOptimizer` overrides `__getattr__` / `__getattribute__` to **swap custom methods onto the Lightning module at runtime** (`_custom_training_step`, `_custom_on_train_epoch_start/end`, `predict_step`, `configure_optimizers`); an `io_processor` decorator reshapes `forward` I/O transparently; optimizers are built per-parameter-group by name.
 
@@ -1946,7 +1946,7 @@ Splits a large prediction workload across cores/models and recombines it — one
 <details>
 <summary><b>9 · Whole-network layer replacement</b></summary>
 
-**Where:** `…/MGB/Utilities/deep_replace.py` → `replace_linear_with_universal` · [`…/AboutCoreLogics/LinearWeightedSumAndAdditiveWeightedSumOfLayers.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutCoreLogics/LinearWeightedSumAndAdditiveWeightedSumOfLayers.py)
+**Where:** `…/MGB/Utilities/deep_replace.py` → `replace_linear_with_universal` · [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutCoreLogics/LinearWeightedSumAndAdditiveWeightedSumOfLayers.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutCoreLogics/LinearWeightedSumAndAdditiveWeightedSumOfLayers.py)
 
 Recursively walks an `nn.Module` tree and **swaps every `Linear` (or other) layer** for a custom universal layer — retrofitting a library-defined architecture with my own layer behavior without rewriting the model.
 
@@ -1959,7 +1959,7 @@ Recursively walks an `nn.Module` tree and **swaps every `Linear` (or other) laye
 <details>
 <summary><b>10 · Geometric &amp; manifold-constrained layers ⭐⭐</b></summary>
 
-**Where:** [`…/MGB/Utilities/AboutCoreLogics/ReadyLayers/`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutCoreLogics/ReadyLayers/)
+**Where:** [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutCoreLogics/ReadyLayers/`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutCoreLogics/ReadyLayers/)
 
 Neural layers constrained to lie on mathematical manifolds / groups — my own implementations with docstrings:
 
@@ -1989,7 +1989,7 @@ A Mixture-of-Experts where the experts are modern **sequence models** — Mamba 
 <details>
 <summary><b>12 · State-space &amp; Kalman-filter models</b></summary>
 
-**Where:** [`…/MGB/NKFSSM.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/NKFSSM.py) · `BASIC_KF.py` · `UKFSSM.py` · `MarkovChainsModel.py` · `RegimeShifts.py`
+**Where:** [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/NKFSSM.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/NKFSSM.py) · `BASIC_KF.py` · `UKFSSM.py` · `MarkovChainsModel.py` · `RegimeShifts.py`
 
 A neural **Kalman-filter state-space model** (`NKFSSM`), a basic Kalman filter, an **unscented** KF variant, plus Markov-chain and regime-shift models.
 
@@ -2002,7 +2002,7 @@ A neural **Kalman-filter state-space model** (`NKFSSM`), a basic Kalman filter, 
 <details>
 <summary><b>13 · Cross-entropy and regression in one model (hybrid loss)</b></summary>
 
-**Where:** [`…/MGB/Utilities/AboutTrainLoss/HybridCEREG.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutTrainLoss/HybridCEREG.py) → `HybridLoss`
+**Where:** [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutTrainLoss/HybridCEREG.py`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutTrainLoss/HybridCEREG.py) → `HybridLoss`
 
 One loss training **classification and regression targets simultaneously**: a `ce_mask` marks categorical vs. continuous output columns, applying focal-weighted `CrossEntropyLoss` (`focal_gamma`) to the former and a configurable regression loss to the latter, plus an entropy regularizer (`entropy_alpha`).
 
@@ -2013,9 +2013,9 @@ One loss training **classification and regression targets simultaneously**: a `c
 <details>
 <summary><b>14 · Custom losses, optimizers, activations, callbacks</b></summary>
 
-- **Losses:** [`…/AboutTrainLoss/`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutTrainLoss/) — `GenericLossesCollection`, `TrainLossWeighting`, `RangeGeometryLoss`, `LCL`.
+- **Losses:** [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutTrainLoss/`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutTrainLoss/) — `GenericLossesCollection`, `TrainLossWeighting`, `RangeGeometryLoss`, `LCL`.
 - **Optimizers:** flexible per-group construction in `configure_optimizers`; `StableMoEScaleOptimizer` (§11).
-- **Activations:** [`…/AboutActivations/`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutActivations/) — `ActivationsCollection`, `CompositeActivation`.
+- **Activations:** [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutActivations/`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Utilities/AboutActivations/) — `ActivationsCollection`, `CompositeActivation`.
 - **Callbacks & logging:** `…/AboutCallbacks/` (`CallbacksCollection`, `LossCallbacks`, `GPUUsageCallbacks`), `…/AboutLogging/TrainLoggers.py`.
 
 **Skill:** custom `nn.Module` layers, differentiable losses, and training infrastructure from scratch.
@@ -2038,7 +2038,7 @@ Tools to inspect model capacity / parameter counts and guard training against Na
 <details>
 <summary><b>16 · Numerical methods &amp; quantitative finance ⭐</b></summary>
 
-**Where:** [`…/MGB/Features/Quant/`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Features/Quant/)
+**Where:** [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Features/Quant/`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Features/Quant/)
 
 Hand-written numerical mathematics: a **Crank–Nicolson finite-difference PDE solver** (`CrankNikolson.py`), a **Black–Scholes** option-pricing module (`BlackScholesModule.py`), a **4th-order Runge–Kutta** integrator (`RK4.py`), and `QuantFeatures.py`.
 
@@ -2049,7 +2049,7 @@ Hand-written numerical mathematics: a **Crank–Nicolson finite-difference PDE s
 <details>
 <summary><b>17 · Reinforcement learning</b></summary>
 
-**Where:** [`…/OurGOOD_CUSTOM_STUFF/DeepQLearning.py`](Futures_Statistics/NN/OurGOOD_CUSTOM_STUFF/DeepQLearning.py)
+**Where:** [`Futures_Statistics/NN/OurGOOD_CUSTOM_STUFF/DeepQLearning.py`](Futures_Statistics/NN/OurGOOD_CUSTOM_STUFF/DeepQLearning.py)
 
 A Deep Q-Learning implementation for sequential decision-making.
 
@@ -2062,7 +2062,7 @@ A Deep Q-Learning implementation for sequential decision-making.
 <details>
 <summary><b>18 · Feature-engineering library</b></summary>
 
-**Where:** [`…/MGB/Features/`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Features/) (`BasicFeatures.py`, `Features/Quant/QuantFeatures.py`, `AlmostNormal/`) · `…/MGB/features_function.py`
+**Where:** [`Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Features/`](Futures_Statistics/NN/Xristoforia_collections/MODELS_FROM_MY_GRANDPAS_BASEMENT/Features/) (`BasicFeatures.py`, `Features/Quant/QuantFeatures.py`, `AlmostNormal/`) · `…/MGB/features_function.py`
 
 Reusable feature transforms over time-series windows, plus a feature-correlation test (`FEATURES_CORRELATION_TEST.py`) to prune redundant features.
 

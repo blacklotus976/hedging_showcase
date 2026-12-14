@@ -5531,7 +5531,7 @@ class ANH:
         return gross, net, cases_counter, avg_profit_per_trade, avg_trade_duration, win_rate, statistics
 
 
-    def A_DYO_KAI_MPLE_AMA_DOULEPSEI_AYTO_TRYPISTE_MOU_TI_MYTI_MISW_TI_zWH_MOU_ENH_EEA_static_5_NOOH(self, coin, amount_to_trade, api, duration_in_hours, targets, takeouts, leverage, print_statements=False, log_statements=False, supportive_api=None, request_time=1, use_ccxt_timecandles=False):
+    def A_DYO_KAI_MPLE_AMA_DOULEPSEI_AYTO_T_MOU_TI_MYTI_MISW_TI_zWH_MOU_ENH_EEA_static_5_NOOH(self, coin, amount_to_trade, api, duration_in_hours, targets, takeouts, leverage, print_statements=False, log_statements=False, supportive_api=None, request_time=1, use_ccxt_timecandles=False):
 
         def logger(fstring):
             if print_statements:

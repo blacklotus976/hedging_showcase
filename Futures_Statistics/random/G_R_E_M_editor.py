@@ -674,7 +674,7 @@ class GremEditor(GremFile):
     MikriFwkia's (@giorgoul) ultimate gift to this company, and humanity as well. We preserve this function as a 
     memorial to the intense battle he fought, and the sacrifice of his mental state, against the undocumented random
     acts of Python. With remarkable courage he debugged and debugged and discovered the randomness of the dictionaries
-    (these bastards hash) and fixed the features so that they come in order and avoid out of place euclidean 
+    (these b hash) and fixed the features so that they come in order and avoid out of place euclidean 
     distance calculations from mismatches. And for this he is considered on of the fathers of Grem model.
     Dear reader please bow to his name, applaud for his spirit and raise a torch in the church, for the Lord 
     to watch over him!

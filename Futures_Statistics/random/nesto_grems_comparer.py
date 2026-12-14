@@ -266,9 +266,9 @@ for key_columns in part_1:
                         # print('did something')
                         if len(results_list) % 100 == 0:
                             results_df = pd.DataFrame(results_list)
-                            results_df.to_csv('ada_kwnstantina_gamise_ta_1.csv')
+                            results_df.to_csv('ada_kwnstantina_g_ta_1.csv')
 
 
 pbar.close()
 results_df = pd.DataFrame(results_list)
-results_df.to_csv('ada_kwnstantina_gamise_ta_1.csv')
+results_df.to_csv('ada_kwnstantina_g_ta_1.csv')

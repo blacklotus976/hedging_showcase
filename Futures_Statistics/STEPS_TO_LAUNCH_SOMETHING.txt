@@ -1,0 +1,7 @@
+The following describes mandatory steps one algorithm must take to be launched in a VM and left alone to profit.
+-> 1) Successful backtesting (database stuff)
+-> 2) Not too high frequency check
+-> 3) KrisDoesSpecialAnalysis Quality Check
+-> 4) ActualExpectationsCheckderK Quality Check
+-> 5) Weekly monitored attempt
+Ta Daaaa!

@@ -1,0 +1,5 @@
+Comment: analysis on multiple configurations combinations
+
+
+coin | leverage | minP | minD | Gross | Net | fees 
+----------------------------------------------------------------------------------------

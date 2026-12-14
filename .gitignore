@@ -1,0 +1,64 @@
+# Environments & IDEs
+venv/
+.venv/
+env/
+.idea/
+.vscode/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+
+Futures_Statistics/graphify-out/
+
+# Data & Arrays (The big stuff)
+*.npy
+*.npz
+*.csv
+*.tsv
+*.pkl
+*.pickle
+*.joblib
+
+# Model Weights & Checkpoints
+*.pt
+*.pth
+*.keras
+*.h5
+*.onnx
+*.ckpt
+*.mema
+
+# Media (Audio / Video / Images)
+*.wav
+*.mp3
+*.mp4
+*.avi
+*.mov
+*.png
+*.jpg
+*.jpeg
+
+# Archives & Compressed Files
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+
+# Logs & Temp Files
+*.log
+*.tmp
+*.out
+*.err
+*_log.txt
+
+# OS Generated
+.DS_Store
+Thumbs.db
+# real keys live outside the repo (~/.hedging_secrets); never commit them
+.hedging_secrets/
+*.secrets.json
+secrets_config.local.json
+secrets_config.json

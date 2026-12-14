@@ -1,0 +1,129 @@
+-- OUTDATED, PLEASE CONTACT CODE AUTHORS FOR ASSIST OR CHANGES!!!!
+
+
+0) General Guidelines FOR USERS:
+    ->FOR NESTOR AND SPYROS, TILL LATER COMMUNICATION, PLEASE LIMIT YOURSELVES ON ACTIONS IN THE "ENHsharedTests.py" FILE.
+      YOU CAN FIND 4 BASIC VARIATIONS OF THE ALGORITHM TO TEST. MORE SPECIFIC:
+      ->ENH_EEA(symbol, leverage, duration_hours = 3) basic first implementation. Call it like this:
+        ENH_EEA('AEVOUSDT' ,20, 4) for one coin, some leverage and some hours.
+
+      ->ENH_EEA_leveraged(symbol, leverage,    duration_hours = 3) basic implementation with added leverage changer.
+        Changes leverage after each 5 trades. Call it like:
+        ENH_EEA_leveraged('AEVOUSDT', 20,    duration_hours = 3) for one coin, some initial leverage and some hours.
+
+      ->ENH_EEA_STC(symbol, leverage, duration_hours = 2) basic implementation, only 3rd target profit (long or short) takes out everything left.
+        Call it like above.
+      ->ENH_EEA_leveraged_custom_takeouts(symbol, leverage,  takeouts,  duration_hours = 3) lev changer and custom takeouts
+        in one version. specify a takeouts list before calling it (4 values of list should sum up to 100).
+        Call like this: takeouts = [x1,x2,x3,x4] \\nextline\\ ENH_EEA_leveraged_custom_takeouts('AEVOUSDT', 20,  takeouts,   3)
+        for one coin, some initial leverage, some custom takeouts and some hours.
+
+    ->DON'T PUSH CHANGES IN THE REPOSITORY, JUST SAVE THEM LOCALLY. IF YOU REALLY NEED TO, THEN CREATE NEW BRANCH AND PUSH THEM ALL THERE
+
+    ->FEEL FREE TO STUDY THE COMBINATIONS SCRIPTS. STEADY FREQUENCY COMBINATIONS SHOWS THE PNL AFTER INSERTING A FREQUENCY LIST [WEIGHTS] FOR EACH TARGET PROFIT.
+      RANDOM FREQUENCY COMBINATIONS SHOWS FOR EACH POSSIBLE SPLIT OF OUR AMOUNT AT THE 4 TARGETS, FOR ALL THE POSSIBLE FREQUENCY SCENARIOS (LIMITED TO 0. DIGIT WITH SUM AT 10)
+      ALL THE POSSIBLE PNL
+      ALL ABOUT COMBINATIONS ARE AVAILABLE TO USERS THROUGH FUNCTION CALLING IN SCRIPT/FILE "WEIGHTED_COMBS"! PLEASE DON'T ALTER ANYTHING!
+
+    -> YOU ARE KINDLY ASKED TO COPY/PASTE AND KEEP THE LOGS OUTPUT IN A .TXT FILE
+
+    ->THE TESTS ARE LOCATED IN HEDGING/TESTS, DON'T TEST (RUN TEST CLIENT FILE) THE CLIENT, DON'T RUN live_first_real_attempt.py IN LIVE_RUNNING_IMPLEMENTATIONS
+
+    -> SEND ME A VIBER OR MESSENGER MESSAGE WHEN FACED WITH ERRORS OR SOMETHING YOU CAN'T HANDLE!!!
+
+    ->ENJOY<3!
+
+
+
+
+1)Algorithms: --LAST UPDATED 02.05.2024
+    ENH_EEA:
+        successful back testing,
+        successful forward testing / pending stabil results,
+        pending adjustments to variants
+        VARIANTS:
+            lev change: changes the active leverage after n (variable) trades are done, to better handle the wave of the price.
+                        needs more theoretical development.
+            takeouts change: changes the takeouts (how much of the initial amount is removed at each tp) based on a frequency pattern.
+                             Needs more theoretical development.
+            boolean BTPC: checks for missed previous target in each target, and if found any closes their amount also.
+                          More like a feature to be used from other variants
+        Conflicts: lev change and takeout change aren't able to co-operate as the frequency that we observe
+                   to change takeouts is based only on a STANDARD LEVERAGE. Any thoughts here?
+
+    NHCounter10_EEA:
+        pending back testing,
+        pending forward testing,
+        pending basic real deployment (with bybit client)
+    NHCounter20_EEA:
+        pending back testing,
+        pending forward testing,
+        pending basic real deployment (with bybit client)
+    NHOpt:
+        PENDING THEORETICAL DEVELOPMENT,
+        pending back testing,
+        pending forward testing,
+        pending basic real deployment (with bybit client)
+    DNH:
+        PENDING THEORETICAL DEVELOPMENT,
+        pending back testing,
+        pending forward testing,
+        pending basic real deployment (with bybit client)
+
+2)Clients: --LAST UPDATED 02.05.2024 --SOS PLEASE VOTE ON CONFIGURING WHICH CLIENT TO USE. TAKE FEES AND AVAILABLE FEATURES INTO CONSIDERATION!
+    Bybit : DONE -- check positions percentage closing, check methods printings,
+    Binance : PENDING, -- MEDIUM PRIORITY
+    MEXC : PENDING, -- MEDIUM PRIORITY
+    HTX (HUOBI) : PENDING -- PRIORITY
+    KRAKEN : PENDING, --  PRIORITY?
+
+3)Services:
+    Itachi_theCombsCalculator:
+        ->General README:
+        ***TAKE NOTICE THAT THE TARGETS AND TAKEOUTS USED ARE DECLARED IN THE SERVICE, NOT THE AGLO THAT CALLS IT!!!***
+        Calculates the optimal targets and takeouts (past data backtesting) for a price list
+        Uses a simulation of the algorithm to find each targets' weights (frequency) and then applies the simple profits(targets,takeouts) = (weights*targets) *takeouts
+
+        TODO: PASS IT AS SERVICE
+
+        STATUS : SEMI-ACTIVE -- DEVELOPMENT ALMOST COMPLETE -- HIGH HIGH PRIORITY
+
+    Sishui_theCoinDropper:
+        ->General README:
+          Uses Itachi and Fugaku to find coins that possibly fit our reversed hedging criteria
+
+        STATUS : INACTIVE -- DEVELOPMENT PENDING -- MID/HIGH PRIORITY
+
+    Fugaku_theWaveAnalyser:
+        ->General README:
+        Analyses a coins' movement after some time passed, or some prices collected. Finds the wave (διακυμανση) length
+         and helps in guessing a coins initial (or static if not using dynamic lev change) leverage
+
+         TODO: CREATE IT
+
+
+        STATUS : INACTIVE -- DEVELOPMENT PENDING -- HIGH PRIORITY
+
+    Sasuke_theDiscordReporter:
+        ->General README:
+
+
+        STATUS : INACTIVE -- DEVELOPMENT PENDING -- MEDIUM PRIORITY
+
+    Mito_theStatskeeper:
+        ->General README:
+
+
+        STATUS : INACTIVE -- DEVELOPMENT PENDING -- MEDIUM PRIORITY
+
+    Obito_theDBController:
+        ->General README:
+
+
+        STATUS : INACTIVE -- DEVELOPMENT PENDING -- MEDIUM PRIORITY
+
+    Madara_theUiConfronter:
+        ->General README:
+
+
+        STATUS : INACTIVE -- DEVELOPMENT PENDING -- LOW PRIORITY

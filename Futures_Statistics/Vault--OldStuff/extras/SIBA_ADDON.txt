@@ -1,0 +1,256 @@
+#initialization
+------------------------------------------------
+###TRANSFERED###
+print("NEW POSITION -- restarting/resetting SIBA")
+    siba_trading_amount = 100
+    siba = False -> use to set it opened
+    siba_dir = "not opened yet" / "long" / "short"
+    siba1 = False ->target1 --used for distinction
+    siba2 = False ->target2 --used for distinction
+    siba3 = False ->target3 --used for distinction
+    siba4 = False ->target4 --used for distinction
+    siba_entry = None -> keeps entry pnl
+    siba_sl = None -> keeps sl pnl
+    result = [0, 0, 0, 0, 0] -> binary form of result
+    siba_profit = 0 -> total profit of position
+    siba_takeouts = [75, 25, 0, 0] -> takeouts used
+------------------------------------------------
+
+#position settler
+------------------------------------------------
+###TRANSFERED###
+pnl > targets[0]:
+    if siba == False and siba_dir == "not opened yet":
+        #initialize and print signal -> logging purposes
+        print("SIBA initiated, long signal")
+        siba_dir = 'long'
+        siba_sl = 0
+        siba_entry = targets[0]
+        print("siba opened!")
+        continue
+
+###TRANSFERED###
+pnl < -targets[0]:
+    if siba == False and siba_dir == "not opened yet":
+
+        #initialize and print signal -> logging purposes
+        print("SIBA initiated, SHORT signal")
+        siba_dir = 'short'
+        siba_sl = 0
+        siba_entry = targets[0]
+        print("siba opened!")
+        continue
+
+------------------------------------------------
+
+#targets hit
+------------------------------------------------
+###TRANSFERED###
+if pnl>targets[1]:
+    if siba1 == False and siba_dir == 'long':
+        siba1 = True
+        print(f"SIBA --long-- hit first target, realized: {(pnl - targets[0]) * siba_takeouts[0] / 100} !")
+        siba_sl = targets[0]
+        siba_profit = siba_profit + (pnl - targets[0]) * siba_takeouts[0] / 100
+        result[1] = 1
+        siba_trading_amount = siba_trading_amount - siba_takeouts[0]
+        continue
+
+###TRANSFERED###
+if pnl>targets[2]:
+    if siba2 == False and siba_dir == 'long':
+        siba2 = True
+        print(f"SIBA --long-- hit second target, realized: {(pnl - targets[0]) * siba_takeouts[1] / 100} !")
+        siba_sl = targets[1]
+        siba_profit = siba_profit + (pnl - targets[0]) * siba_takeouts[1] / 100
+        result[2] = 1
+        siba_trading_amount = siba_trading_amount - siba_takeouts[1]
+        continue
+
+###TRANSFERED###
+if pnl>targets[3]:
+    if siba3 == False and siba_dir == 'long':
+        siba3 = True
+        print(f"SIBA --long-- hit third target, realized: {(pnl - targets[0]) * siba_takeouts[2] / 100} !")
+        siba_sl = targets[3]
+        siba_profit = siba_profit + (pnl - targets[0]) * siba_takeouts[2] / 100
+        result[3] = 1
+        siba_trading_amount = siba_trading_amount - siba_takeouts[2]
+        continue
+
+###TRANSFERED###
+if pnl>targets[4]:
+    if siba4 == False and siba_dir == 'long':
+        siba4 = True
+        print(f"SIBA --long-- hit fourth target --ACED--, realized: {(pnl - targets[0]) * siba_takeouts[3] / 100} !")
+        siba_sl = targets[4]
+        siba_profit = siba_profit + (pnl - targets[0]) * siba_takeouts[3] / 100
+        result[4] = 1
+        siba_trading_amount = siba_trading_amount - siba_takeouts[3]
+        continue
+
+
+###TRANSFERED###
+if pnl<-targets[1]:
+    if siba1 == False and siba_dir == 'short':
+        siba1 = True
+        print(f"SIBA --short-- hit first target, realized: {- (pnl + targets[0]) * siba_takeouts[0] / 100} !")
+        siba_sl = -targets[0]
+        siba_profit = siba_profit - (pnl + targets[0]) * siba_takeouts[0] / 100
+        siba_trading_amount = siba_trading_amount - siba_takeouts[0]
+        result[1] = 1
+        continue
+
+###TRANSFERED###
+if pnl<-targets[2]:
+    if siba2 == False and siba_dir == 'short':
+        siba2 = True
+        print(f"SIBA --short-- hit second target, realized: {- (pnl + targets[0]) * siba_takeouts[1] / 100} !")
+        siba_sl = -targets[1]
+        siba_profit = siba_profit - (pnl + targets[0]) * siba_takeouts[1] / 100
+        result[2] = 1
+        siba_trading_amount = siba_trading_amount - siba_takeouts[1]
+        continue
+
+###TRANSFERED###
+if pnl<-targets[3]:
+    if siba3 == False and siba_dir == 'short':
+        siba3 = True
+        print(f"SIBA --short-- hit third target, realized: {- (pnl + targets[0]) * siba_takeouts[2] / 100} !")
+        siba_sl = -targets[2]
+        siba_profit = siba_profit - (pnl + targets[0]) * siba_takeouts[2] / 100
+        result[3] = 1
+        siba_trading_amount = siba_trading_amount - siba_takeouts[2]
+        continue
+
+###TRANSFERED###
+if pnl<-targets[4]:
+    if siba4 == False and siba_dir == 'short':
+        siba4 = True
+        print(f"SIBA --short-- hit fourth target --ACED--, realized: {- (pnl + targets[0]) * siba_takeouts[3] / 100} !")
+        siba_sl = -targets[3]
+        siba_profit = siba_profit - (pnl + targets[0]) * siba_takeouts[3] / 100
+        result[4] = 1
+        siba_trading_amount = siba_trading_amount - siba_takeouts[3]
+        continue
+------------------------------------------------
+
+#retraced stop-loss
+------------------------------------------------
+###TRANSFERED###
+if pnl<targets[0]:
+    if siba and siba_dir=='LONG'and siba1:
+        print("SIBA returns to open price after having hit first target")
+        siba=False
+        print(f"SIBA CLOSED, won: {siba_profit} %")
+        total_siba = total_siba + siba_profit
+        continue
+
+###TRANSFERED###
+if pnl>targets[0] and pnl<targets[1]:
+    if siba and siba_dir=='LONG'and siba2:
+        print("SIBA returns to first target after having hit second target")
+        print(f"realizing all left {siba_trading_amount_left * (pnl - targets[0]) / 100} !")
+        siba_profit = siba_profit + siba_trading_amount_left * (pnl - targets[0]) / 100
+        siba=False
+        print(f"SIBA CLOSED, won: {siba_profit} %")
+        total_siba = total_siba + siba_profit
+        continue
+
+###TRANSFERED###
+if pnl>targets[1] and pnl<targets[2]:
+    if siba and siba_dir =='LONG' and siba3:
+        print("SIBA returns to second target after having hit third target")
+        print(f"realizing all left {siba_trading_amount_left * (pnl - targets[0]) / 100} !")
+        siba_profit = siba_profit + siba_trading_amount_left * (pnl - targets[0]) / 100
+        siba=False
+        print(f"SIBA CLOSED, won: {siba_profit} %")
+        total_siba = total_siba + siba_profit
+        continue
+
+
+###TRANSFERED###
+if pnl>-targets[0]:
+    if siba and siba_dir =='SHORT' and siba1:
+        print("SIBA returns to open price after having hit first target")
+        siba=False
+        print(f"SIBA CLOSED, won: {siba_profit} %")
+        total_siba = total_siba + siba_profit
+        continue
+
+###TRANSFERED###
+if pnl<-targets[0] and pnl>-targets[1]:
+    if siba and siba_dir=='SHORT' and siba2:
+        print("SIBA returns to first target after having hit second target")
+        print(f"realizing all left {siba_trading_amount_left * -(pnl + targets[0]) / 100} !")
+        siba_profit = siba_profit + siba_trading_amount_left * -(pnl + targets[0]) / 100
+        siba=False
+        print(f"SIBA CLOSED, won: {siba_profit} %")
+        total_siba = total_siba + siba_profit
+        continue
+
+###TRANSFERED###
+if pnl<-targets[1] and pnl>-targets[2]:
+    if siba and siba_dir=='SHORT' and siba2:
+        print("SIBA returns to first target after having hit second target")
+        print(f"realizing all left {siba_trading_amount_left * -(pnl + targets[0]) / 100} !")
+        siba_profit = siba_profit + siba_trading_amount_left * -(pnl + targets[0]) / 100
+        siba=False
+        print(f"SIBA CLOSED, won: {siba_profit} %")
+        total_siba = total_siba + siba_profit
+        continue
+
+
+
+
+
+
+------------------------------------------------
+
+#worst case stop-loss
+------------------------------------------------
+###TRANSFERED###
+if pnl<0:
+    if siba and siba_dir == 'LONG':
+        print("SIBA hits stoploss, lost: {(pnl - targets[0]) * siba_trading_amount / 100}")
+        siba = False
+        siba_profit = siba_profit + (pnl - targets[0]) * siba_trading_amount / 100
+        print(f"SIBA CLOSED, lost: {siba_profit} %")
+        total_profit = total_profit + siba_profit
+        siba = False
+        continue
+
+
+
+###TRANSFERED###
+if pnl>0:
+    if siba and siba_dir == 'SHORT':
+        print("SIBA hits stoploss, lost: {- (pnl + targets[0]) * siba_takeouts_amount / 100}")
+        siba = False
+        siba_profit = siba_profit - (pnl + targets[0]) * siba_takeouts_amount / 100
+        print(f"SIBA CLOSED, lost: {siba_profit} %")
+        total_profit = total_profit + siba_profit
+        siba = False
+        continue
+
+
+
+------------------------------------------------
+#close when ENH CLOSES:
+
+siba = False
+if pnl>0:
+    force_realizing = siba_trading_amount_left*(pnl - targets[0]) / 100
+else:
+    force_realizing = -siba_trading_amount_left*(pnl + targets[0]) / 100
+
+print(f"SIBA FORCE CLOSES... realizing {force_realizing}
+total_siba = total_siba + force_realizing
+
+
+
+------------------------------------------------
+
+#logging system
+------------------------------------------------
+

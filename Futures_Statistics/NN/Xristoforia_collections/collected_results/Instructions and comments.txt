@@ -1,0 +1,54 @@
+Instructions and comments:
+----------------------------
+0) For all models except the Grem, the outer 7.5% of extreme close pct change were removed to remove noise and bias from the model
+1) the models are split in two useful types
+	->A) Those which predict five hours ahead, using 5 different models for each hour, each model being trained on 12,18,24,36,48 last hours, depending on the hour they predict
+	->B) Those which can't evaluate a y target in their analysis, and are restricted to state predictions. These use 12 last hourly candles for the first hour, then the last 18 2-hour candles for the next and so on till 48 5-hourly 	     candles for the prediction of the 5th hour.
+   Models from different categories don't match the time intervals of the predictions so can't be compared
+   I'm trying to make them all work together, But for now analyze them in 2 groups
+
+2) In group A, one can find these models: LSTM, LSTM+Attention, LSTM+Attention+XGBoost, Transformer GPT, Transformer GPT+XGBoost, TimeSeries GPT, TimeSeries GPT+XGBoost, NKF SSM, LSTM +Arima hybrid, XGBoost alone, Grem
+   Notes: ->All lstms are bidirectional. Epochs and learning rates are set so, so that the model has the min possible loss pct
+          ->XGBoost is used alone to predict and when in combo with others to fix prediction mistakes (as a corrector)
+	  ->NKF SSM is a space state model hybrided with a lstm. I personally favour it because it isn't that accurate, but it tries hard to tell you so when it's sure about something. It predicts huge close pct moves, to indicate trend, 	    and when it does that it doesn't miss I think
+          ->Have fun trying to find something good out of it. I'm trying to create a script to automate this but it's harder than creating the models
+
+3) Nothing on group B, they are just waiting for me to sync them with the group a in matter of time
+
+4) I've shared the results of each model on their own, but also a large csv called GROUPA, and one called GROUPB
+   -> In the first are the predictions of all group A models at the same time, and the actual rois.
+   -> Same logic for the second.
+   Now for each column of predictions x, there is another one called x_classified. This contains string values, either S (short), or SS (strong short), or L (long), or SL (strong long), or U (undefined).
+   The formula to get this is simple. If predictions (total 5) change sign more than once, it's automatically U. If not , if they avg is between [-0.75,0.75] it's an U again. If their avg is between [-2.5,-0.75)U(0.75,2.5]
+   that's either S or L, depending on direction. And finally if they are between (-oo,-2.5)U(2.5,+oo), that's a strong short or long. Also to not get U, a list of predictions need to not change sign more than once!
+   Notes:                                                                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   ---> THE NKF SSM predictions will play in the limits of these values, so jsut for them I'll add a strictly_classified column, where to not get an U, no sign change is required. 
+   ---> Then again the NKF SSM is the most interesting one till now. Sometimes it may predict [-2,-3,1,4,6] and actually get it, so I'll also add a avg_classficaition based on it's avg prediction:
+        (sum(predictions)/len(predictions)) -> (U,S,L,SS,SL)
+   ---> ON SECOND THOUGHT I ADDED CLASSIFICATIONS FOR ALL THE THE PREDICTIONS, ONE NORMAL, ONE STRICT, AND ONE AVG (normal is the one i described earlier allowing only one sign change, strict allows no sign change, avg ignores 
+	sign change)
+
+5) TIMESERIES GPT EINAI OTI NA NAI, AMA THES BGALTO EKTOS EJISWSHS. BASIKA TO AFAIRW EGW MIN GINEI BERDEMA
+That's all I can think of for now, bis Spaeter!
+Good luck finding a valid strategy! Paw na koimithw...
+
+
+
+MyNotes:
+Available models till now:
+--->Ω-{Grem,TFT from GroupA}-GrupB
+
+-----------
+LOSS/ERROR:
+NKF SSM:
+	model of 12 hours: 0.04 0.007  0.028 0.097 0.056 0.025 0.092  0.07 0.05 0.021  0.11 0.107 0.058 0.0139 0.018
+	model of 18 hours: 0.01 0.035  0.011  0.0088 0.17 0.058 0.023 0.054 0.078 0.045 0.0589 0.0047 0.0068 0.037 0.0043
+	model of 24 hours: 0.012  0.045 0.014 0.028 0.021 0.044 0.16 0.008 0.25 0.012 0.028 0.0575 0.017 0.019 0.0051
+	model of 36 hours: 0.008  0.047 0.017 0.0078 0.035 0.009 0.019 0.099 0.036 0.056 0.025 0.01 0.0061 0.35 0.0067
+	model of 48 hours: 0.016  0.016 0.014  0.009 0.037 0.028 0.0076 0.013 0.11 0.0367 0.074 0.17 0.11 0.0189 0.0278
+
+
+      threshold  smaller_threshold  target  stoploss  net           avg_net   total_trades  win_rate   max_profit  min_profit  depth  custom_score
+7      NaN      NaN                 NaN     0.5       1176.2405851  0.6269939  1876         0.5229211  14.489156  -0.5         4.0    235.6976758
+
+

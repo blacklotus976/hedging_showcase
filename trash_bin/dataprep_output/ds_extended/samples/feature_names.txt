@@ -1,0 +1,12 @@
+open
+high
+low
+volume
+vwap
+rsi
+macd
+atr
+obv
+volatility
+hl_range
+session_flag
